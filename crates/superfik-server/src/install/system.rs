@@ -2,7 +2,7 @@
 
 use std::path::Path;
 
-use super::{Machine, trusted};
+use super::Machine;
 
 /// This machine, as root.
 #[derive(Debug)]
@@ -48,6 +48,7 @@ impl Machine for System {
     fn untrusted(&mut self, path: &Path) -> Option<String> {
         #[cfg(unix)]
         {
+            use super::trusted;
             use std::os::unix::fs::{MetadataExt, PermissionsExt};
             match std::fs::symlink_metadata(path) {
                 Err(error) => Some(format!("cannot be read ({error})")),
