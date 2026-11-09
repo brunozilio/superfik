@@ -10,7 +10,6 @@ Your prompt sits at the centre of a living canvas. Repositories, skills and
 references flow into it; sub-agents, research and browser cards grow out of it.
 
 [![CI](https://github.com/brunozilio/superfik/actions/workflows/ci.yml/badge.svg)](https://github.com/brunozilio/superfik/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/brunozilio/superfik?label=release)](https://github.com/brunozilio/superfik/releases/latest)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Rust](https://img.shields.io/badge/rust-1.97%2B-orange?logo=rust)](https://www.rust-lang.org)
 

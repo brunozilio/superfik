@@ -79,6 +79,13 @@ mod job {
     #[derive(Debug)]
     pub(super) struct Job(HANDLE);
 
+    // SAFETY: a Job Object handle is a process-wide kernel handle, valid on
+    // any thread; `Job` owns it and every call on it is thread-safe in
+    // Windows, so moving or sharing it across threads is sound.
+    unsafe impl Send for Job {}
+    // SAFETY: as above; `&Job` only assigns or terminates through the handle.
+    unsafe impl Sync for Job {}
+
     impl Job {
         pub(super) fn new() -> io::Result<Self> {
             // SAFETY: null attributes and name create an unnamed job owned
