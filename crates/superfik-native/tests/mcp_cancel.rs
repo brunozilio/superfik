@@ -1,13 +1,13 @@
-use serde_json::json;
-use std::{sync::Arc, time::Duration};
-use superfik_native::{
-    mcp::{McpServer, ServerSpec},
-    model::http::{Http, UreqHttp},
-    tools::{Tool, Workspace},
-};
 #[test]
 #[cfg(unix)]
 fn cancelling_stdio_mcp_stops_its_process_tree_before_it_can_write() {
+    use serde_json::json;
+    use std::{sync::Arc, time::Duration};
+    use superfik_native::{
+        mcp::{McpServer, ServerSpec},
+        model::http::{Http, UreqHttp},
+        tools::{Tool, Workspace},
+    };
     let dir = tempfile::tempdir().expect("valid test fixture");
     let started = dir.path().join("started");
     let leaked = dir.path().join("leaked");

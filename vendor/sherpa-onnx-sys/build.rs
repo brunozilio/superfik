@@ -58,6 +58,9 @@ fn try_main() -> Result<(), DynError> {
     let (lib_dir, archive_stem) = resolve_lib_dir(link_mode, &target_os, &target_arch)?;
 
     println!("cargo:rustc-link-search=native={}", lib_dir.display());
+    // Run again when the extracted libraries are gone (a CI cache restores
+    // this script's output but not target/sherpa-onnx-prebuilt).
+    println!("cargo:rerun-if-changed={}", lib_dir.display());
 
     if link_mode == LinkMode::Shared && matches!(target_os.as_str(), "linux" | "macos" | "ios" | "android") {
         println!("cargo:rustc-link-arg=-Wl,-rpath,{}", lib_dir.display());

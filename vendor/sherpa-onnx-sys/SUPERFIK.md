@@ -13,6 +13,8 @@ header-only over the versioned C API, which newer runtimes keep serving), so on
 Linux one runtime serves both:
 
 - `build.rs`: the static link leaves out sherpa's `libonnxruntime.a` on Linux.
+  It also reruns when the extracted libraries are gone, since a restored
+  build cache keeps its output but not `target/sherpa-onnx-prebuilt`.
 - `Cargo.toml`: on Linux it depends on `ort-sys` at fastembed's exact version
   (`links = "onnxruntime"` keeps a second one from creeping in).
 - `src/lib.rs`: `extern crate ort_sys` on Linux, so ort-sys is linked after this
