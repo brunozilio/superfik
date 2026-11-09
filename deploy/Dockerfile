@@ -24,7 +24,9 @@ RUN mkdir -p /out/locales \
         v8_context_snapshot.bin resources.pak chrome_100_percent.pak chrome_200_percent.pak /out/ \
     && cp locales/*.pak /out/locales/ \
     && cp superfik-native-worker superfik-session-migrate /out/ \
-    && strip --strip-unneeded /out/superfik-server /out/libcef.so /out/libvk_swiftshader.so
+    && strip --strip-unneeded /out/superfik-server /out/libcef.so /out/libvk_swiftshader.so \
+    && cd /src && cp LICENSE NOTICE /out/ \
+    && cargo run -q --release -p xtask -- notices /out/THIRD_PARTY_NOTICES.md
 
 FROM debian:trixie-slim
 ARG CEF_LIBS

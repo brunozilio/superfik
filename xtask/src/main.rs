@@ -4,7 +4,8 @@
 //! `cargo run -p xtask -- iconset <out.iconset>`, which scales
 //! `assets/icon.png` (1024×1024, transparent, rendered by Blender from
 //! `assets/icon3d.py`) into the PNG sizes macOS `iconutil` expects, and
-//! `notices`, which writes `THIRD_PARTY_NOTICES.md`, and `update-keygen` /
+//! `notices <out>`, which writes the third-party notices the app ships
+//! with, and `update-keygen` /
 //! `sign-update` (see `update`), the key release archives are signed with.
 
 mod lint;
@@ -35,11 +36,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         [task] if task == "lint" => lint::run(&root(), false),
         [task, flag] if task == "lint" && flag == "--update-baseline" => lint::run(&root(), true),
         [task, app, executable] if task == "cef-bundle" => cef_bundle(Path::new(app), executable),
-        [task] if task == "notices" => notices::run(&root()),
+        [task, out] if task == "notices" => notices::run(&root(), Path::new(out)),
         [task, out] if task == "update-keygen" => update::keygen(Path::new(out)),
         [task, rest @ ..] if task == "sign-update" => update::sign(rest),
         _ => Err("usage: xtask iconset <out.iconset> | lint [--update-baseline] | cef-bundle <app> <executable> \
-             | notices | update-keygen <out-file> | sign-update <archive> --version X.Y.Z --platform P --url URL"
+             | notices <out.md> | update-keygen <out-file> | sign-update <archive> --version X.Y.Z --platform P --url URL"
             .into()),
     }
 }

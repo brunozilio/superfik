@@ -49,10 +49,13 @@ for size in 128 256 512; do
   install -Dm644 "assets/linux/superfik-$size.png" \
     "$STAGE/usr/share/icons/hicolor/${size}x${size}/apps/superfik.png"
 done
-# Apache-2.0 asks for LICENSE and NOTICE with every copy.
-for file in LICENSE NOTICE THIRD_PARTY_NOTICES.md; do
-  install -Dm644 "$file" "$STAGE/usr/share/doc/superfik/$file"
+# Apache-2.0 asks for LICENSE and NOTICE with every copy, beside the
+# attributions of the components of other authors.
+for file in LICENSE NOTICE assets/fonts/OFL.txt assets/fonts/FiraMono-OFL.txt \
+  crates/superfik-ui/src/icons/LICENSE-hugeicons.md; do
+  install -Dm644 "$file" "$STAGE/usr/share/doc/superfik/$(basename "$file")"
 done
+cargo run -q -p xtask -- notices "$STAGE/usr/share/doc/superfik/THIRD_PARTY_NOTICES.md"
 
 # The tarball unpacks into a folder holding the same tree under usr/. It is
 # also the update archive: superfik-update checks the folder's name

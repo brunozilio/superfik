@@ -21,6 +21,9 @@ rm -rf "$OUT" && mkdir -p "$OUT/locales"
   cp locales/*.pak "../../$OUT/locales/"
 )
 install -m 0755 deploy/native-as-runner "$OUT/native-as-runner"
+# Apache-2.0 asks for LICENSE and NOTICE with every copy.
+install -m 0644 LICENSE NOTICE "$OUT/"
+cargo run -q -p xtask -- notices "$OUT/THIRD_PARTY_NOTICES.md"
 strip --strip-unneeded "$OUT/superfik-server" "$OUT/libcef.so" "$OUT/libvk_swiftshader.so"
 chmod -R go-w "$OUT"
 # Root's in the archive too (install-server.sh also refuses the recorded

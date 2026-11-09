@@ -20,6 +20,3 @@ Claude's manifest currently returns an HTTP 403 to automated requests; its
 app icon is downloaded directly from `claude.ai/images/claude_app_icon.png`.
 Anthropic's API uses Anthropic's own mark, separately from Claude. OpenAI and
 ChatGPT use the official knot published by ChatGPT.
-
-The older Simple Icons and Lobe Icons licence files are retained as historical
-attribution; the refreshed artwork is sourced directly from its owners.

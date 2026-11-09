@@ -73,10 +73,9 @@ iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/Superfik.icns"
 rm -rf "$ICONSET"
 
 # The licence and the attributions of the components of other authors.
-cp LICENSE NOTICE THIRD_PARTY_NOTICES.md assets/fonts/OFL.txt assets/fonts/FiraMono-OFL.txt \
-  "$APP/Contents/Resources/"
-cp crates/superfik-ui/src/icons/LICENSE-hugeicons.md crates/superfik-ui/src/brands/LICENSE-simple-icons.md \
-  "$APP/Contents/Resources/"
+cp LICENSE NOTICE assets/fonts/OFL.txt assets/fonts/FiraMono-OFL.txt \
+  crates/superfik-ui/src/icons/LICENSE-hugeicons.md "$APP/Contents/Resources/"
+cargo run -q -p xtask -- notices "$APP/Contents/Resources/THIRD_PARTY_NOTICES.md"
 
 # Inside out: the framework, each helper, then the app.
 if [[ "$IDENTITY" == "-" ]]; then
