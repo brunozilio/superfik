@@ -1,0 +1,18 @@
+[package]
+name = "superfik-engine"
+description = "Agent engine abstraction, registry and test engines."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+# Public scripted engine for demos and tests in downstream crates.
+fake = []
+
+[dependencies]
+superfik-core.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

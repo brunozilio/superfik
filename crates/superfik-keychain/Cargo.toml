@@ -1,0 +1,33 @@
+[package]
+name = "superfik-keychain"
+description = "The system's credential store (Keychain, Credential Manager) with values of any size."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+# Linux: the Secret Service where a desktop session has one (libdbus
+# built in, `vendored`), keyutils elsewhere (`store`).
+keyring = { version = "3", features = ["apple-native", "windows-native", "linux-native", "sync-secret-service", "crypto-rust", "vendored"] }
+tracing.workspace = true
+# Linux: credentials in a `0600` file where the Secret Service has no
+# keyring (`file_store`).
+serde_json.workspace = true
+superfik-private-file.workspace = true
+
+# macOS: the data protection keychain, which grants items by access group
+# instead of asking for each differently signed build (`protected`).
+# Linux: whether the Secret Service has a default keyring, asked without a
+# prompt (`store::secret_service`); the same crate keyring uses.
+[target.'cfg(target_os = "linux")'.dependencies]
+dbus-secret-service = "4"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+security-framework = { version = "3", features = ["OSX_10_15"] }
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

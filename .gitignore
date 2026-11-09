@@ -1,0 +1,13 @@
+/target
+**/*.rs.bk
+.DS_Store
+*.dmg
+*.iconset
+.env
+.claude/settings.local.json
+
+# Agent worktrees
+.claude/worktrees/
+
+# Wrangler local cache
+.wrangler/
