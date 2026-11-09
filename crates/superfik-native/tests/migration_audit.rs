@@ -3,8 +3,8 @@
 //! Fixtures use only temporary files, a scripted model and fake credentials.
 use serde_json::{Value, json};
 use std::sync::{Arc, mpsc};
-use std::time::{Duration, Instant};
-use superfik_core::{EngineEvent, EngineKind, ModelOption, PermissionMode, PromptRequest, RunId};
+use std::time::Duration;
+use superfik_core::{EngineEvent, EngineKind, ModelOption, PromptRequest, RunId};
 use superfik_engine::{AgentEngine, RunHandle};
 use superfik_native::model::scripted::ScriptedModel;
 use superfik_native::model::{ModelApi, ModelError};
@@ -43,6 +43,7 @@ fn finish(rx: &mpsc::Receiver<EngineEvent>) -> Vec<EngineEvent> {
         }
     }
 }
+#[cfg(unix)]
 fn bash_script(command: &str) -> Arc<ScriptedModel> {
     Arc::new(ScriptedModel::new([
         ScriptedModel::reply(vec![Block::ToolUse {
@@ -57,6 +58,8 @@ fn bash_script(command: &str) -> Arc<ScriptedModel> {
 #[test]
 #[cfg(unix)]
 fn cancel_stops_the_running_shell_before_it_can_write_again() {
+    use std::time::Instant;
+    use superfik_core::PermissionMode;
     let dir = tempfile::tempdir().expect("dir");
     let script = bash_script("printf started > started; sleep 0.8; printf continued > after-cancel");
     let engine = engine(script);
@@ -80,6 +83,7 @@ fn cancel_stops_the_running_shell_before_it_can_write_again() {
 #[test]
 #[cfg(unix)]
 fn shell_receives_only_the_request_github_identity() {
+    use superfik_core::PermissionMode;
     let dir = tempfile::tempdir().expect("dir");
     let script = bash_script(
         "if [ \"$GH_TOKEN\" = audit-fixture-only ]; then printf request-identity-present; else printf request-identity-missing; fi",

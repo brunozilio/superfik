@@ -141,6 +141,15 @@ fn download_url(archive_name: &str) -> String {
     }
 }
 
+/// Whether `dir` holds sherpa-onnx's C API library (static or shared).
+fn holds_sherpa_libs(dir: &Path) -> bool {
+    fs::read_dir(dir).is_ok_and(|entries| {
+        entries
+            .flatten()
+            .any(|entry| entry.file_name().to_string_lossy().contains("sherpa-onnx-c-api"))
+    })
+}
+
 fn download_prebuilt_libs(
     link_mode: LinkMode,
     target_os: &str,
@@ -164,7 +173,9 @@ fn download_prebuilt_libs(
     let lib_dir_name = if is_ios_sim { "lib-sim" } else { "lib" };
     let lib_dir = extracted_dir.join(lib_dir_name);
 
-    if lib_dir.is_dir() {
+    // The libraries themselves, not just their folder: a restored CI cache
+    // can keep the folder and drop the archives in it.
+    if holds_sherpa_libs(&lib_dir) {
         return Ok((lib_dir, archive_stem.to_string()));
     }
 
