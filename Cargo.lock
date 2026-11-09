@@ -6789,7 +6789,7 @@ checksum = "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
 
 [[package]]
 name = "superfik-app"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "arboard",
  "chrono",
@@ -6831,7 +6831,7 @@ dependencies = [
 
 [[package]]
 name = "superfik-backend"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "base64 0.22.1",
  "chacha20poly1305",
@@ -6865,7 +6865,7 @@ dependencies = [
 
 [[package]]
 name = "superfik-browser"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "aes 0.8.4",
  "base64 0.22.1",
@@ -6897,7 +6897,7 @@ dependencies = [
 
 [[package]]
 name = "superfik-channels"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "base64 0.22.1",
  "hex",
@@ -6920,7 +6920,7 @@ dependencies = [
 
 [[package]]
 name = "superfik-client"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "base64 0.22.1",
  "qrcode",
@@ -6940,7 +6940,7 @@ dependencies = [
 
 [[package]]
 name = "superfik-core"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "base64 0.22.1",
  "psl",
@@ -6955,7 +6955,7 @@ dependencies = [
 
 [[package]]
 name = "superfik-dock"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "objc2 0.6.5",
  "objc2-app-kit 0.3.2",
@@ -6965,7 +6965,7 @@ dependencies = [
 
 [[package]]
 name = "superfik-engine"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "superfik-core",
  "thiserror 2.0.21",
@@ -6973,7 +6973,7 @@ dependencies = [
 
 [[package]]
 name = "superfik-frames"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "image",
  "superfik-core",
@@ -6982,7 +6982,7 @@ dependencies = [
 
 [[package]]
 name = "superfik-gateway"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "crossbeam-channel",
  "serde",
@@ -7000,7 +7000,7 @@ dependencies = [
 
 [[package]]
 name = "superfik-haptics"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "objc2-app-kit 0.3.2",
  "tracing",
@@ -7008,7 +7008,7 @@ dependencies = [
 
 [[package]]
 name = "superfik-i18n"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -7017,7 +7017,7 @@ dependencies = [
 
 [[package]]
 name = "superfik-identity"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "argon2",
  "getrandom 0.3.4",
@@ -7033,7 +7033,7 @@ dependencies = [
 
 [[package]]
 name = "superfik-keychain"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "dbus-secret-service",
  "keyring",
@@ -7046,7 +7046,7 @@ dependencies = [
 
 [[package]]
 name = "superfik-menu"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "objc2 0.6.5",
  "objc2-app-kit 0.3.2",
@@ -7056,11 +7056,11 @@ dependencies = [
 
 [[package]]
 name = "superfik-motion"
-version = "2.0.0"
+version = "2.1.0"
 
 [[package]]
 name = "superfik-native"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "base64 0.22.1",
  "chrono",
@@ -7090,7 +7090,7 @@ dependencies = [
 
 [[package]]
 name = "superfik-oauth"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "base64 0.22.1",
  "sha2 0.10.9",
@@ -7101,7 +7101,7 @@ dependencies = [
 
 [[package]]
 name = "superfik-pages"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "crossbeam-channel",
  "pollster 1.0.1",
@@ -7116,7 +7116,7 @@ dependencies = [
 
 [[package]]
 name = "superfik-plugins"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "base64 0.22.1",
  "chrono",
@@ -7132,7 +7132,7 @@ dependencies = [
 
 [[package]]
 name = "superfik-private-file"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "tempfile",
  "windows-sys 0.61.2",
@@ -7140,7 +7140,7 @@ dependencies = [
 
 [[package]]
 name = "superfik-process"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "libc",
  "windows-sys 0.61.2",
@@ -7148,7 +7148,7 @@ dependencies = [
 
 [[package]]
 name = "superfik-protocol"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -7158,7 +7158,7 @@ dependencies = [
 
 [[package]]
 name = "superfik-remote"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "crossbeam-channel",
  "serde_json",
@@ -7177,7 +7177,7 @@ dependencies = [
 
 [[package]]
 name = "superfik-render"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "bytemuck",
  "cosmic-text",
@@ -7191,7 +7191,7 @@ dependencies = [
 
 [[package]]
 name = "superfik-server"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "axum",
  "base64 0.22.1",
@@ -7224,7 +7224,7 @@ dependencies = [
 
 [[package]]
 name = "superfik-sound"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "rodio",
  "serde",
@@ -7235,7 +7235,7 @@ dependencies = [
 
 [[package]]
 name = "superfik-ui"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "serde_json",
  "superfik-motion",
@@ -7244,7 +7244,7 @@ dependencies = [
 
 [[package]]
 name = "superfik-unlock"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "block2 0.6.2",
  "objc2 0.6.5",
@@ -7255,7 +7255,7 @@ dependencies = [
 
 [[package]]
 name = "superfik-update"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "ed25519-dalek",
  "hex",
@@ -7269,7 +7269,7 @@ dependencies = [
 
 [[package]]
 name = "superfik-voice"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "bzip2 0.6.1",
  "crossbeam-channel",
@@ -7286,7 +7286,7 @@ dependencies = [
 
 [[package]]
 name = "superfik-web"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "js-sys",
  "serde_json",
@@ -7306,7 +7306,7 @@ dependencies = [
 
 [[package]]
 name = "superfik-workspace"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -9552,7 +9552,7 @@ checksum = "ec7a2a501ed189703dba8b08142f057e887dfc4b2cc4db2d343ac6376ba3e0b9"
 
 [[package]]
 name = "xtask"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "ed25519-dalek",
  "getrandom 0.3.4",
