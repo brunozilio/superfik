@@ -101,6 +101,13 @@ jobs:
       - run: cargo run -q -p xtask -- lint
       - run: cargo test --workspace --no-fail-fast
       - run: python -m unittest discover -s scripts -p 'test_windows_*.py'
+      # The runner's D: drive fills up: the test binaries are no longer
+      # needed, and the browser example still has to build.
+      - name: Make room for the browser build
+        shell: bash
+        run: |
+          rm -f target/debug/deps/*.exe target/debug/deps/*.pdb
+          df -h . || true
       - name: Exercise the real Windows browser
         if: hashFiles('scripts/cef-release.windows-x86_64.lock.json') != ''
         shell: bash
