@@ -77,3 +77,4 @@ strip = true
 [patch.crates-io]
 welding = { path = "vendor/welding" }
 sherpa-onnx-sys = { path = "vendor/sherpa-onnx-sys" }
+cef-dll-sys = { path = "vendor/cef-dll-sys" }
