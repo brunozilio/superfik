@@ -1,12 +1,13 @@
-//! The real host: CEF in accelerated off-screen mode, through `welding`
-//! (its macOS producer, which also serves Linux).
+//! The real host: CEF in off-screen mode, through `welding` (its macOS
+//! producer, which also serves Linux and Windows).
 //!
 //! CEF starts ahead of the event loop ([`BrowserHost::warm_up`]). On macOS
 //! its message-loop work runs from a run-loop timer (`events::WorkTimer`,
 //! in the common modes), which fires while winit waits with its handler
 //! set: CEF drains the application's event queue while it works, and doing
 //! that inside a winit callback (or while no handler is set) loses or
-//! replays events. On Linux the pump does that work itself (`events`).
+//! replays events. On Linux and Windows the pump does that work itself
+//! (`events`).
 //! [`BrowserHost::pump`], run by the shell between dispatches, sends calls,
 //! collects what pages reported and arms the timer while a page is open.
 

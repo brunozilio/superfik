@@ -73,13 +73,10 @@ impl Platform {
         haptics: false,
         system_unlock: Some(SystemUnlock::WindowsHello),
         import_logins: false,
-        page_input: false,
-        pages: false,
         ..Self::DESKTOP
     };
 
-    pub const LINUX: Self =
-        Self { page_input: true, pages: true, import_logins: true, system_unlock: None, ..Self::WINDOWS };
+    pub const LINUX: Self = Self { import_logins: true, system_unlock: None, ..Self::WINDOWS };
 
     pub const WEB: Self = Self {
         custom_titlebar: false,
@@ -184,12 +181,14 @@ mod tests {
     }
 
     #[test]
-    fn linux_opens_web_pages_and_windows_not_yet() {
-        let mut linux = on(Platform::LINUX);
-        let effects = linux.apply(Action::OpenBrowser, 0.0);
-        assert!(linux.browser().is_some(), "a card opens");
-        assert!(effects.iter().any(|e| matches!(e, Effect::Browser(_))), "{effects:?}");
-        assert_eq!((Platform::LINUX.page_input, Platform::WINDOWS.pages), (true, false));
+    fn linux_and_windows_open_web_pages() {
+        for platform in [Platform::LINUX, Platform::WINDOWS] {
+            let mut session = on(platform);
+            let effects = session.apply(Action::OpenBrowser, 0.0);
+            assert!(session.browser().is_some(), "a card opens");
+            assert!(effects.iter().any(|e| matches!(e, Effect::Browser(_))), "{effects:?}");
+            assert!(platform.page_input);
+        }
     }
 
     #[test]

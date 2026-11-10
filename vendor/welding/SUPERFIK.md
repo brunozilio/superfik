@@ -15,6 +15,7 @@ Modified from upstream 0.15.0 (each keeps its original MPL-2.0 notice):
 - `src/macos_cef/cef_backed.rs`
 - `src/macos_cef/mod.rs`
 - `src/native_frame/mod.rs`
+- `src/runtime.rs`
 - `src/surface.rs`
 - `src/view.rs`
 
@@ -66,3 +67,10 @@ instead of invoking CEF's parent-window-dependent native runner. The Page
 domain must explicitly accept/dismiss dialogs and supply prompt text. Closing
 or resetting a dialog drops the retained callback outside its mutex. The real
 `native_smoke` DIALOG acceptance covers dismiss, accept and prompt text.
+
+The macOS producer is compiled on Windows as well. Windows asks for no
+shared texture (`SHARED_TEXTURE`), so pages arrive through `OnPaint` as
+`CpuBitmap`s (`cpu-paint-fallback`); its `accelerated_frame` returns
+nothing. `runtime.rs` uses the external message pump on every platform,
+Windows included (upstream runs CEF's own UI thread there), so the host
+drives `CefDoMessageLoopWork` the same way everywhere.

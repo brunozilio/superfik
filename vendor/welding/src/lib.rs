@@ -98,7 +98,7 @@ pub mod windows_cef;
 // Superfik: the macOS producer (with its prepared profiles, native
 // overrides and managed popups) also serves Linux, where frames arrive as
 // DMABUF planes (`macos_cef::cef_backed::accelerated_frame`).
-#[cfg(any(target_os = "macos", target_os = "linux"))]
+#[cfg(any(target_os = "macos", target_os = "linux", target_os = "windows"))]
 pub mod macos_cef;
 
 #[cfg(target_os = "linux")]

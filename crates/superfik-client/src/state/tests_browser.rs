@@ -175,9 +175,13 @@ fn expanding_toggles_the_card_over_the_window() {
     assert!(!session.browser().expect("card").expanded);
 }
 
+fn without_pages() -> super::Platform {
+    super::Platform { pages: false, ..super::Platform::WINDOWS }
+}
+
 #[test]
 fn without_web_pages_no_card_opens_and_the_user_hears_why() {
-    let mut session = Session { platform: super::Platform::WINDOWS, ..Session::default() };
+    let mut session = Session { platform: without_pages(), ..Session::default() };
     let effects = session.apply(Action::OpenBrowser, 0.0);
     assert!(session.browser().is_none(), "no blank card");
     assert!(calls(&effects).is_empty(), "{effects:?}");
@@ -186,7 +190,7 @@ fn without_web_pages_no_card_opens_and_the_user_hears_why() {
 
 #[test]
 fn without_web_pages_the_agent_hears_at_once_instead_of_waiting() {
-    let mut session = Session { platform: super::Platform::WINDOWS, ..Session::new(Some("/repo".into())) };
+    let mut session = Session { platform: without_pages(), ..Session::new(Some("/repo".into())) };
     let run = running(&mut session);
     let effects = session.apply(browse(run, "b1"), 0.0);
     assert!(session.browser().is_none());

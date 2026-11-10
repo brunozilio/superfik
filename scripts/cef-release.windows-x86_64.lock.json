@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "target": "x86_64-pc-windows-msvc",
+  "repository": "brunozilio/superfik-browser",
+  "tag": "cef-154.0.34-superfik.5",
+  "asset": "superfik-cef-windows-x86_64-cef-154.0.34-superfik.5.tar.gz",
+  "sha256": "5dc9ca95179c1d215fc48c30fa70111bb477a035b13d0099e197d5f696d03442",
+  "provenance_sha256": "d1248225a22ce967c0fcf11d094b5c9fb4375e858331f439172210aba7d9614c"
+}

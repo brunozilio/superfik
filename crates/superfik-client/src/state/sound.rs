@@ -602,7 +602,8 @@ mod tests {
 
     #[test]
     fn a_browser_card_refused_for_want_of_web_pages_sounds_disabled() {
-        let mut s = Session { platform: super::super::Platform::WINDOWS, ..session() };
+        let platform = super::super::Platform { pages: false, ..super::super::Platform::WINDOWS };
+        let mut s = Session { platform, ..session() };
         assert_eq!(sound(&mut s, Action::OpenBrowser), Some(Cue::Disabled));
     }
 

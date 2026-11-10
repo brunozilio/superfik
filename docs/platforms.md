@@ -14,13 +14,13 @@ Engine changes and Chromium builds happen there; this repository only
 downloads a published build. App, adapter and Settings changes reuse it.
 
 - **Pins.** `scripts/cef-release.lock.json` (macOS) names the repository,
-  tag, asset, archive SHA-256 and provenance SHA-256. Linux reads
-  `scripts/cef-release.linux-x86_64.lock.json`; CI runs the browser
-  acceptance against it. Windows will read
-  `scripts/cef-release.windows-x86_64.lock.json`, which **does not exist
-  yet**: until it lands the MSI ships without the browser (the app reports
-  it unavailable there). The Linux packages and the server archive are
-  released once `SUPERFIK_LINUX_RELEASE_ENABLED=true`.
+  tag, asset, archive SHA-256 and provenance SHA-256. Linux and Windows
+  read `scripts/cef-release.linux-x86_64.lock.json` and
+  `scripts/cef-release.windows-x86_64.lock.json`; CI runs the browser
+  acceptance against both. Without a Windows pin the MSI ships without the
+  browser (`libcef.dll` is delay-loaded, so the app starts and reports it
+  unavailable). The Linux packages and the server archive are released
+  once `SUPERFIK_LINUX_RELEASE_ENABLED=true`.
 - **Install.** `python3 scripts/fetch_engine.py [--lock …] [--archive file]`
   checks the archive's checksum, extracts it safely and validates manifest,
   file hashes, symlinks, CEF ABI and provenance; the result is cached in
@@ -118,11 +118,11 @@ persistence, audio and voice under both X11 and Wayland.
 
 ## Windows
 
-Target `x86_64-pc-windows-msvc`. Not shippable yet: browser cards need the
-Windows CEF integration (welding's `windows_cef` producer with Superfik's
-patches, DX12 frames, Windows keys) and a pinned Windows engine, whose build
-scripts in `superfik-browser` are macOS-only today. Login import on Windows
-(DPAPI; Chrome/Edge `v20` cookies cannot be imported) is also missing.
+Target `x86_64-pc-windows-msvc`. Browser cards run on welding's macOS
+producer, as on Linux, with CPU-painted frames (no shared D3D texture yet)
+and Windows scan codes for keys; CEF's work runs in the shell's pump.
+Login import on Windows (DPAPI; Chrome/Edge `v20` cookies cannot be
+imported) is missing.
 
 **Build and test** on Windows with Git for Windows, Rust (MSVC), VS 2022
 Build Tools (C++ and SDK), Python 3 and .NET 8, from a Developer PowerShell:

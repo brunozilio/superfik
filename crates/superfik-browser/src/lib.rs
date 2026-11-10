@@ -2,17 +2,17 @@
 //!
 //! A page is rendered off-screen by CEF and handed over as a texture on the
 //! app's own wgpu device (IOSurface → Metal on macOS, DMABUF → Vulkan on
-//! Linux, no CPU copy; a CPU bitmap where CEF has no GPU), so it zooms,
+//! Linux, no CPU copy; a CPU bitmap on Windows and where CEF has no GPU), so it zooms,
 //! pans and composites like everything else on the canvas.
 //!
 //! - [`BrowserHost`] is the seam: the app opens pages, forwards input and
 //!   takes frames and [`PageEvent`]s back. [`Recorder`] stands in for tests.
 //! - [`address`] turns what was typed in the address bar into a URL. Pure.
 //! - [`Profile`] keeps each card's cookies and storage apart.
-//! - On macOS and Linux, [`cef::CefHost`] is the real host and [`helper`]
-//!   answers for CEF's subprocesses; on macOS [`bundle`] turns a bare
-//!   `cargo run` binary into the `.app` CEF needs (on Linux CEF's files sit
-//!   beside the binary).
+//! - [`cef::CefHost`] is the real host and [`helper`] answers for CEF's
+//!   subprocesses; on macOS [`bundle`] turns a bare `cargo run` binary into
+//!   the `.app` CEF needs (on Linux and Windows CEF's files sit beside the
+//!   binary).
 
 pub mod address;
 pub mod agent;
@@ -25,12 +25,12 @@ pub mod import;
 pub mod passkey;
 pub mod profiles;
 pub mod services;
-#[cfg(any(target_os = "macos", target_os = "linux"))]
+#[cfg(any(target_os = "macos", target_os = "linux", target_os = "windows"))]
 mod singleton;
 
 #[cfg(target_os = "macos")]
 pub mod bundle;
-#[cfg(any(target_os = "macos", target_os = "linux"))]
+#[cfg(any(target_os = "macos", target_os = "linux", target_os = "windows"))]
 pub mod cef;
 pub mod helper;
 
@@ -75,7 +75,7 @@ pub fn guarded_system(cache_root: std::path::PathBuf, proxy: std::net::SocketAdd
 }
 
 fn opened(cache_root: std::path::PathBuf, proxy: Option<std::net::SocketAddr>) -> Box<dyn BrowserHost> {
-    #[cfg(any(target_os = "macos", target_os = "linux"))]
+    #[cfg(any(target_os = "macos", target_os = "linux", target_os = "windows"))]
     {
         if singleton::held_elsewhere(&cache_root) {
             tracing::warn!("another Superfik owns {}: browser cards are off", cache_root.display());
@@ -89,7 +89,7 @@ fn opened(cache_root: std::path::PathBuf, proxy: Option<std::net::SocketAddr>) -
             None => host,
         })
     }
-    #[cfg(not(any(target_os = "macos", target_os = "linux")))]
+    #[cfg(not(any(target_os = "macos", target_os = "linux", target_os = "windows")))]
     {
         let _ = (cache_root, proxy);
         Box::new(Unavailable::default())
