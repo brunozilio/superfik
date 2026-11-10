@@ -13,7 +13,7 @@ serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true
 argon2 = { version = "0.5", features = ["std"] }
-password-hash = { version = "0.5", features = ["getrandom"] }
+password-hash = { version = "0.6", features = ["getrandom"] }
 getrandom = "0.3"
 sha2 = "0.10"
 
