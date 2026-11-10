@@ -1,5 +1,6 @@
 {
   "schema": 1,
+  "target": "x86_64-unknown-linux-gnu",
   "repository": "brunozilio/superfik-browser",
   "tag": "cef-154.0.34-superfik.4",
   "asset": "superfik-cef-linux-x86_64-cef-154.0.34-superfik.4.tar.gz",
