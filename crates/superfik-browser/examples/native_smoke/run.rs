@@ -80,6 +80,8 @@ fn fixture() -> Result<String, Error> {
                 let fixture = include_str!("fixture.html");
                 if cfg!(target_os = "linux") {
                     fixture.replace("Menlo-Regular", "DejaVu Sans Mono")
+                } else if cfg!(target_os = "windows") {
+                    fixture.replace("Menlo-Regular", "Consolas")
                 } else {
                     fixture.into()
                 }

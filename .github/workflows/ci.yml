@@ -145,7 +145,7 @@ jobs:
       - name: Fetch the pinned Linux engine
         if: hashFiles('scripts/cef-release.linux-x86_64.lock.json') != ''
         run: |
-          engine_path="$(python3 scripts/fetch_engine.py --lock scripts/cef-release.linux-x86_64.lock.json --target x86_64-unknown-linux-gnu)"
+          engine_path="$(python3 scripts/fetch_engine.py --lock scripts/cef-release.linux-x86_64.lock.json --target x86_64-unknown-linux-gnu --output "$RUNNER_TEMP/browser-engine")"
           echo "CEF_PATH=$engine_path" >> "$GITHUB_ENV"
       - run: cargo clippy --workspace --all-targets -- -D warnings
       - run: cargo run -q -p xtask -- lint
