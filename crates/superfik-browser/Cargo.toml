@@ -19,7 +19,7 @@ url = "2"
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 superfik-keychain.workspace = true
 aes = "0.8"
-cbc = { version = "0.1", features = ["alloc"] }
+cbc = { version = "0.2", features = ["alloc"] }
 pbkdf2 = { version = "0.12", default-features = false, features = ["hmac"] }
 sha1 = "0.10"
 rusqlite = { version = "0.39", features = ["bundled"] }
