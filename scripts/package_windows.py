@@ -32,6 +32,7 @@ def check_executable(binary, browser=True):
         if optional_size < 128:
             raise ValueError("incomplete PE optional header")
         imports_rva, imports_size = struct.unpack_from("<II", data, optional + 120)
+        delayed_rva, delayed_size = struct.unpack_from("<II", data, optional + 216)
         sections = optional + optional_size
 
         def offset(rva):
@@ -44,19 +45,23 @@ def check_executable(binary, browser=True):
                         return result
             raise ValueError("invalid PE import address")
 
-        dlls = set()
-        for index in range(min(imports_size // 20, 4096)):
-            entry = offset(imports_rva + index * 20)
-            descriptor = struct.unpack_from("<IIIII", data, entry)
-            if not any(descriptor):
-                break
-            start = offset(descriptor[3])
-            end = data.index(b"\0", start, min(start + 256, len(data)))
-            dlls.add(data[start:end].lower())
-        if browser and b"libcef.dll" not in dlls:
+        def names(rva, size, width, name_at):
+            found = set()
+            for index in range(min(size // width, 4096) if rva else 0):
+                descriptor = struct.unpack_from("<" + "I" * (width // 4), data, offset(rva + index * width))
+                if not any(descriptor):
+                    break
+                start = offset(descriptor[name_at])
+                end = data.index(b"\0", start, min(start + 256, len(data)))
+                found.add(data[start:end].lower())
+            return found
+
+        loaded = names(imports_rva, imports_size, 20, 3)
+        delayed = names(delayed_rva, delayed_size, 32, 1)
+        if browser and b"libcef.dll" not in loaded | delayed:
             raise ValueError("Windows executable has no CEF integration but an engine was given")
-        if not browser and b"libcef.dll" in dlls:
-            raise ValueError("Windows executable needs CEF; package it with the pinned engine")
+        if not browser and b"libcef.dll" in loaded:
+            raise ValueError("Windows executable needs CEF at start; delay-load it or package the pinned engine")
     except (struct.error, IndexError) as error:
         raise ValueError("truncated Windows executable") from error
 

@@ -15,6 +15,11 @@
 
 use std::sync::{Arc, Mutex};
 
+/// Superfik: Windows paints on the CPU for now; macOS and Linux import the
+/// shared texture.
+#[cfg(feature = "cef-runtime")]
+const SHARED_TEXTURE: ::std::os::raw::c_int = cfg!(not(target_os = "windows")) as _;
+
 #[cfg(feature = "cef-runtime")]
 use std::sync::atomic::{AtomicBool, Ordering};
 
@@ -216,7 +221,7 @@ impl MacosCefProducer {
         let (state,mut client)=managed::PreparedSurface::client(config,&popups,None);
         let window_info = cef::WindowInfo {
             windowless_rendering_enabled: 1,
-            shared_texture_enabled: 1,
+            shared_texture_enabled: SHARED_TEXTURE,
             // CEF self-drives paints at `windowless_frame_rate`. Setting
             // this to 1 requires the host to call SendExternalBeginFrame.
             external_begin_frame_enabled: 0,

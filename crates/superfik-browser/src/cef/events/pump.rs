@@ -1,7 +1,8 @@
-//! CEF's loop on Linux. With `external_message_pump` CEF runs its own GLib
-//! loop inside `do_message_loop_work` and leaves winit's (X11 or Wayland)
-//! queue alone, so the work is done right in the shell's pump, which runs
-//! between winit's dispatches every few milliseconds while pages are open.
+//! CEF's loop on Linux and Windows. With `external_message_pump` CEF runs
+//! its own loop inside `do_message_loop_work` (GLib on Linux; on Windows
+//! the messages of its own window) and leaves winit's queue alone, so the
+//! work is done right in the shell's pump, which runs between winit's
+//! dispatches every few milliseconds while pages are open.
 
 use std::cell::Cell;
 use std::time::{Duration, Instant};

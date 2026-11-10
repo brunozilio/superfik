@@ -82,8 +82,9 @@ for what it lacks and the views hide it. Nothing below the shell uses
 
 - `DESKTOP` (macOS): everything.
 - `WINDOWS` (ADR 0013): Ctrl as primary modifier, no haptics, Windows
-  Hello, no browser cards yet (`Platform::pages` off: Ctrl+T raises
-  `Notice::NoWebPages`, an agent's browser call fails at once).
+  Hello, no login import. A platform without pages (`Platform::pages`
+  off) makes Ctrl+T raise `Notice::NoWebPages` and fails an agent's
+  browser call at once.
 - `LINUX`: like Windows but with browser cards and login import; no system
   unlock. Credentials go to the Secret Service, else a `0600` file that
   then stays the store, else keyutils (`superfik_keychain::entry` chooses
@@ -358,10 +359,10 @@ exist only while it is open or opening.
 ## Browser cards
 
 A conversation can show one live web page beside the composer (⌘T / ⌘L).
-`superfik-browser` runs Chromium through CEF in accelerated off-screen
-mode (`welding`): on macOS each frame is an IOSurface imported as a
-texture on the app's own wgpu device; on Linux DMABUF planes imported into
-Vulkan, else a CPU bitmap. No web view.
+`superfik-browser` runs Chromium through CEF in off-screen mode
+(`welding`): on macOS each frame is an IOSurface imported as a texture on
+the app's own wgpu device; on Linux DMABUF planes imported into Vulkan,
+else a CPU bitmap; on Windows a CPU bitmap for now. No web view.
 
 - **Rules** (`state::browser`): one `BrowserCard` per conversation, its
   address bar, focus and last report. It drives the page with
@@ -376,7 +377,7 @@ Vulkan, else a CPU bitmap. No web view.
 - **Event loop**: CEF drains the app's event queue, which must never
   happen inside a winit callback. On macOS its work runs from an
   `NSTimer` in the common run-loop modes (`cef::events::WorkTimer`); on
-  Linux it pumps its own GLib loop between winit dispatches. Chromium
+  Linux and Windows it pumps its own loop between winit dispatches. Chromium
   grabs SIGTERM/SIGINT/SIGHUP, so the shell takes them back
   (`shell::quit_signals`).
 - **Bundle**: macOS runs CEF only from an `.app` with helper bundles. A
@@ -386,7 +387,8 @@ Vulkan, else a CPU bitmap. No web view.
   framework's WebAuthn keychain group is rewritten to
   `F3BSQ3FZTF.superfik.webauthn.v1` (same length) so Touch ID passkeys
   work. On Linux CEF's files sit beside the executable (`$ORIGIN`
-  runpath). Building needs `cmake` and `ninja`. The CEF build is pinned in
+  runpath); on Windows too, and `libcef.dll` is delay-loaded, so a build
+  without the engine still starts and reports the browser unavailable. Building needs `cmake` and `ninja`. The CEF build is pinned in
   `scripts/cef-release.lock.json` (`docs/platforms.md`).
 - **Agents drive the same page** through the `superfik-browser` MCP tools
   (navigate, snapshot with `[ref=N]`, click, type, scroll, screenshot,

@@ -24,7 +24,7 @@ pbkdf2 = { version = "0.12", default-features = false, features = ["hmac"] }
 sha1 = "0.10"
 rusqlite = { version = "0.39", features = ["bundled"] }
 
-[target.'cfg(any(target_os = "macos", target_os = "linux"))'.dependencies]
+[target.'cfg(any(target_os = "macos", target_os = "linux", target_os = "windows"))'.dependencies]
 cef = { version = "154.5", default-features = false, features = ["accelerated_osr", "sandbox"] }
 cef-dll-sys = "154.5"
 
@@ -38,6 +38,9 @@ objc2-foundation = { version = "0.3", default-features = false, features = ["std
 [target.'cfg(target_os = "linux")'.dependencies]
 welding = { version = "0.15", features = ["cef-runtime", "cpu-paint-fallback"] }
 dbus-secret-service = "4"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+welding = { version = "0.15", features = ["cef-runtime", "cpu-paint-fallback"] }
 
 [dev-dependencies]
 tempfile.workspace = true

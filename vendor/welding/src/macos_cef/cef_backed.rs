@@ -17,6 +17,20 @@ use cef::*;
 type CursorHandle = *mut u8;
 #[cfg(target_os = "linux")]
 type CursorHandle = ::std::os::raw::c_ulong;
+#[cfg(target_os = "windows")]
+type CursorHandle = cef::sys::HCURSOR;
+
+/// Windows (Superfik): pages paint on the CPU (`OnPaint`); no shared
+/// texture is asked for, so nothing arrives here.
+#[cfg(target_os = "windows")]
+fn accelerated_frame(
+    _info: &cef::AcceleratedPaintInfo,
+    _size: PhysicalSize<u32>,
+    _format: wgpu::TextureFormat,
+    _generation: u64,
+) -> Option<crate::native_frame::NativeFrame> {
+    None
+}
 
 /// macOS: the paint info carries an IOSurfaceRef, retained here so it
 /// outlives the callback.
@@ -484,7 +498,7 @@ cef::wrap_life_span_handler! {
                 config.surface.initial_size=metrics.physical();
                 config.surface.scale_factor=metrics.scale();
                 let (_state,client)=super::managed::PreparedSurface::client(&config,&pool,Some(browser.identifier()));
-                *window=cef::WindowInfo { windowless_rendering_enabled:1,shared_texture_enabled:1,..Default::default() };
+                *window=cef::WindowInfo { windowless_rendering_enabled:1,shared_texture_enabled:super::SHARED_TEXTURE,..Default::default() };
                 *client_slot=Some(client);
                 if let Some(no_access)=_no_javascript_access { *no_access=0; }
                 return 0;

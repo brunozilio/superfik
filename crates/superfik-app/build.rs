@@ -5,6 +5,10 @@
 //! Linux: the binary links CEF's `libcef.so`, which sits beside it (the
 //! build copies CEF's files there, and so does the package), so the loader
 //! looks in the binary's own folder first.
+//!
+//! Windows: `libcef.dll` is delay-loaded, read on the browser's first use,
+//! so an install without the engine still starts and reports the browser
+//! unavailable.
 
 use std::path::PathBuf;
 use std::process::Command;
@@ -12,6 +16,10 @@ use std::process::Command;
 fn main() {
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
         windows_resources();
+        if std::env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("msvc") {
+            println!("cargo:rustc-link-arg-bins=/DELAYLOAD:libcef.dll");
+            println!("cargo:rustc-link-arg-bins=delayimp.lib");
+        }
         return;
     }
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("linux") {

@@ -1,8 +1,8 @@
 //! CEF's subprocesses (renderer, GPU, utility) run this same binary.
 //!
 //! On macOS CEF launches the `Superfik Helper*.app` bundles, which are the
-//! app's own executable linked in again; on Linux it launches the
-//! executable itself. `main` calls [`run_if_helper`] first: in a helper it
+//! app's own executable linked in again; on Linux and Windows it launches
+//! the executable itself. `main` calls [`run_if_helper`] first: in a helper it
 //! runs CEF's subprocess and returns its exit code.
 
 pub fn is_helper<S: AsRef<str>>(args: &[S]) -> bool {
@@ -34,7 +34,7 @@ fn run() -> i32 {
     )
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "windows"))]
 fn run() -> i32 {
     let args = cef::args::Args::new();
     welding::CefRuntime::try_run_subprocess(&args, welding::CefSandboxMode::UnsandboxedTrustedContent).unwrap_or_else(
@@ -45,7 +45,7 @@ fn run() -> i32 {
     )
 }
 
-#[cfg(not(any(target_os = "macos", target_os = "linux")))]
+#[cfg(not(any(target_os = "macos", target_os = "linux", target_os = "windows")))]
 fn run() -> i32 {
     eprintln!("superfik helper: no browser engine on this platform");
     1

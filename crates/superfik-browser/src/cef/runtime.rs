@@ -1,5 +1,5 @@
 //! Starting CEF: from the framework inside this app's bundle on macOS,
-//! from the files beside the executable on Linux.
+//! from the files beside the executable on Linux and Windows.
 
 use std::path::{Path, PathBuf};
 
@@ -14,16 +14,17 @@ fn cef_files(exe: &Path) -> Result<PathBuf, Box<dyn std::error::Error>> {
         .ok_or("the app is not inside a bundle")?)
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "windows"))]
 fn cef_files(exe: &Path) -> Result<PathBuf, Box<dyn std::error::Error>> {
+    const LIBRARY: &str = if cfg!(target_os = "windows") { "libcef.dll" } else { "libcef.so" };
     let dir = exe.parent().ok_or("the executable has no folder")?;
-    if dir.join("icudtl.dat").is_file() && dir.join("libcef.so").is_file() {
+    if dir.join("icudtl.dat").is_file() && dir.join(LIBRARY).is_file() {
         return Ok(dir.to_path_buf());
     }
     if dir.file_name().is_some_and(|name| name == "examples" || name == "deps")
         && let Some(profile) = dir.parent()
         && profile.join("icudtl.dat").is_file()
-        && profile.join("libcef.so").is_file()
+        && profile.join(LIBRARY).is_file()
     {
         return Ok(profile.to_path_buf());
     }

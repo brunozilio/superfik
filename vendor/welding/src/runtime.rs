@@ -366,10 +366,10 @@ mod cef_backed {
     fn build_settings(config: &CefRuntimeConfig) -> cef::Settings {
         let mut s = cef::Settings {
             windowless_rendering_enabled: 1,
-            // Windows uses CEF's supported dedicated UI thread. Other platforms
-            // continue to integrate CefDoMessageLoopWork into the host loop.
-            multi_threaded_message_loop: cfg!(target_os = "windows") as _,
-            external_message_pump: cfg!(not(target_os = "windows")) as _,
+            // Superfik: every platform integrates CefDoMessageLoopWork into
+            // the host loop, Windows included (the macOS producer's model).
+            multi_threaded_message_loop: 0,
+            external_message_pump: 1,
             // Keep this in lockstep with sandbox_info_for.
             no_sandbox: no_sandbox_for(config.sandbox),
             log_severity: match config.log_severity {

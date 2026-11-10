@@ -13,7 +13,7 @@ from fetch_engine import unpack
 from package_windows import TARGET, DLLS, RESOURCES, check_executable, stage
 import test_cef_artifact
 
-def executable(path, dll=b"libcef.dll", subsystem=2):
+def executable(path, dll=b"libcef.dll", subsystem=2, delayed=False):
     data = bytearray(1024)
     data[:2] = b"MZ"
     struct.pack_into("<I", data, 0x3c, 0x80)
@@ -23,9 +23,13 @@ def executable(path, dll=b"libcef.dll", subsystem=2):
     optional = 0x98
     struct.pack_into("<H", data, optional, 0x20b)
     struct.pack_into("<H", data, optional + 68, subsystem)
-    struct.pack_into("<II", data, optional + 120, 0x1000, 40)
     struct.pack_into("<IIII", data, optional + 240 + 8, 512, 0x1000, 512, 512)
-    struct.pack_into("<IIIII", data, 512, 0, 0, 0, 0x1040, 0)
+    if delayed:
+        struct.pack_into("<II", data, optional + 216, 0x1000, 64)
+        struct.pack_into("<IIIIIIII", data, 512, 1, 0x1040, 0, 0, 0, 0, 0, 0)
+    else:
+        struct.pack_into("<II", data, optional + 120, 0x1000, 40)
+        struct.pack_into("<IIIII", data, 512, 0, 0, 0, 0x1040, 0)
     data[576:576 + len(dll) + 1] = dll + b"\0"
     path.write_bytes(data)
 
@@ -43,8 +47,11 @@ class WindowsPackageTests(unittest.TestCase):
                 check_executable(binary)
             check_executable(binary, browser=False)
             executable(binary)
-            with self.assertRaisesRegex(ValueError, "needs CEF"):
+            with self.assertRaisesRegex(ValueError, "needs CEF at start"):
                 check_executable(binary, browser=False)
+            executable(binary, delayed=True)
+            check_executable(binary)
+            check_executable(binary, browser=False)
             binary.write_bytes(b"MZ")
             with self.assertRaisesRegex(ValueError, "truncated"):
                 check_executable(binary)
